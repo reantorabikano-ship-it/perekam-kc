@@ -1,15 +1,18 @@
 # Perekam Forum Kenduri Cinta
 
-Halaman web untuk merekam forum Kenduri Cinta, menyalin ucapan menjadi teks, dan menandai bunyi seperti tawa jamaah, tepuk tangan, musik, dan hujan.
+Halaman web untuk merekam forum Kenduri Cinta, menyalin ucapan, menandai bunyi (tawa jamaah, tepuk tangan, musik, hujan), dan mengolah rekaman panjang menjadi transkrip untuk Juru Tulis Kenduri Cinta.
 
-## Cara pakai
-1. Buka alamat GitHub Pages repositori ini di Chrome atau Edge.
-2. Izinkan mikrofon, tekan **Mulai**.
-3. Tandai pergantian sesi dengan tombol **Tandai sesi**.
-4. Setelah selesai, tekan **Salin untuk Juru Tulis** lalu tempel ke kolom Transkrip di Juru Tulis Kenduri Cinta.
-5. Unduh audionya sebelum menutup halaman; audio tidak tersimpan otomatis.
+## Tab Rekam
+- Audio disimpan otomatis per potongan 10 menit di perangkat (IndexedDB), aman untuk forum berjam-jam.
+- Salin ucapan langsung (pengenal suara peramban) dan tandai bunyi (YAMNet/MediaPipe) bersifat opsional.
 
-## Catatan
-- Penyalinan ucapan memakai pengenal suara bawaan peramban dan membutuhkan internet.
-- Penanda bunyi memakai model YAMNet (MediaPipe) yang berjalan di perangkat.
-- Halaman harus dibuka lewat https agar mikrofon diizinkan.
+## Tab Olah rekaman
+- Sumber: audio tersimpan dari perekam, atau file unggahan dari HP/perekam lain.
+- Rekaman dipotong ±10 menit di titik paling hening, lalu ditranskripsi berurutan.
+- Mesin: Groq (cloud, Whisper large v3, perlu kunci API sendiri) atau Whisper di perangkat (Transformers.js, gratis, lambat).
+- Hasil: salin untuk Juru Tulis, unduh .txt atau .srt.
+
+## Berkas
+- `index.html` – tampilan
+- `app.js` – perekam, penyimpanan, pengolahan
+- `whisper-worker.js` – transkripsi di perangkat

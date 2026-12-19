@@ -10,41 +10,58 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-button,select,input{font:inherit;font-size:16px;color:inherit}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
 button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 button:disabled{opacity:.5;cursor:not-allowed}
-select{min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+select,input[type=text],input[type=password],input[type=time],textarea{min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);width:100%}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{background:var(--soga);color:#f6ede4;padding:22px max(5vw,16px)}
+header{background:var(--soga);color:#f6ede4;padding:22px max(5vw,16px) 0}
 header h1{margin:0;font-size:clamp(28px,5vw,42px);line-height:1.1;font-weight:800}
 header p{margin:6px 0 0;color:#e3cdbb;max-width:64ch}
+nav{display:flex;gap:4px;margin-top:16px}
+nav button{border:0;border-radius:10px 10px 0 0;background:#ffffff1f;color:#f6ede4}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
 main{max-width:1100px;margin:0 auto;padding:20px max(5vw,16px) 48px;display:grid;gap:20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+h2{margin:0 0 10px;font-size:20px}
 .deck{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
-#rec{width:96px;height:96px;border-radius:50%;background:var(--red);border:0;color:#fff;font-size:15px;font-weight:800;box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 20%,transparent)}
+#rec{width:96px;height:96px;border-radius:50%;background:var(--red);border:0;color:#fff;font-size:15px;font-weight:800}
 #rec.on{background:var(--soga);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--red) 10%,transparent)}}
+@keyframes pulse{50%{opacity:.75}}
 #clock{font-size:clamp(34px,7vw,52px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
 .meter{height:10px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:10px}
 .meter div{height:100%;width:0;background:linear-gradient(90deg,#16a34a,#eab308 70%,#dc2626)}
-#status{font-size:14px;color:var(--mute);margin-top:8px}
+.status{font-size:14px;color:var(--mute);margin-top:8px}
 .opts{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:16px;align-items:center;font-size:15px}
 .opts label{display:flex;gap:8px;align-items:center}
-.opts input[type=checkbox]{width:20px;height:20px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #partial{min-height:28px;font-style:italic;color:var(--mute);margin-top:12px}
 #chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:30px}
 .chip{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
 .chip.new{background:var(--acc);color:#fff;border-color:var(--acc)}
-h2{margin:0 0 10px;font-size:20px}
-#list{list-style:none;margin:0;padding:0;max-height:60vh;overflow:auto;border-top:1px solid var(--line)}
-#list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:15px}
-#list time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;padding-top:2px}
-#list .bunyi span{color:var(--acc);font-weight:600}
-#list .sesi span{font-weight:800}
-#list .empty{display:block;color:var(--mute);text-align:center;padding:24px}
+.list{list-style:none;margin:0;padding:0;max-height:60vh;overflow:auto;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.list time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;padding-top:2px}
+.list .bunyi span{color:var(--acc);font-weight:600}
+.list .sesi span{font-weight:800}
+.list .empty{display:block;color:var(--mute);text-align:center;padding:24px}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.parts li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:15px}
+.parts li span{flex:1 1 200px}
+.parts li button{min-height:36px;padding:0 12px;font-size:14px}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+.engine{display:grid;gap:8px;margin-top:6px}
+.engine label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.engine label:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.engine b{display:block}
+.bar{height:8px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:12px}
+.bar div{height:100%;width:0;background:var(--acc);transition:width .4s}
 .tips{font-size:14px;color:var(--mute)}
 .tips li{margin:4px 0}
+[hidden]{display:none!important}
 @media(max-width:520px){.deck{grid-template-columns:minmax(0,1fr);justify-items:start}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -52,26 +69,32 @@ h2{margin:0 0 10px;font-size:20px}
 <body>
 <header>
   <h1>Perekam Forum KC</h1>
-  <p>Merekam audio, menyalin ucapan menjadi teks, dan menandai bunyi seperti tawa jamaah, tepuk tangan, musik, dan hujan. Hasilnya siap ditempel ke Juru Tulis Kenduri Cinta.</p>
+  <p>Rekam forum, salin ucapan, tandai tawa, tepuk tangan, musik, dan hujan, lalu olah rekaman panjang menjadi transkrip untuk Juru Tulis Kenduri Cinta.</p>
+  <nav role="tablist">
+    <button id="tabRekam" role="tab" aria-selected="true">Rekam</button>
+    <button id="tabOlah" role="tab" aria-selected="false">Olah rekaman</button>
+  </nav>
 </header>
-<main>
+
+<main id="paneRekam">
   <section class="card">
     <div class="deck">
       <button id="rec" aria-label="Mulai rekam">Mulai</button>
       <div>
         <div id="clock">00:00:00</div>
         <div class="meter"><div id="lvl"></div></div>
-        <div id="status">Siap. Izinkan mikrofon saat diminta.</div>
+        <div class="status" id="status">Siap. Izinkan mikrofon saat diminta.</div>
       </div>
     </div>
     <div class="opts">
-      <label><input type="checkbox" id="optSpeech" checked> Salin ucapan</label>
+      <label><input type="checkbox" id="optSpeech" checked> Salin ucapan langsung</label>
       <label><input type="checkbox" id="optSound" checked> Tandai bunyi</label>
-      <label>Bahasa <select id="lang"><option value="id-ID">Indonesia</option><option value="jv-ID">Jawa</option><option value="en-US">Inggris</option></select></label>
-      <label>Kepekaan bunyi <select id="sens"><option value="0.45">Rendah</option><option value="0.3" selected>Sedang</option><option value="0.18">Tinggi</option></select></label>
+      <label>Bahasa <select id="lang" style="width:auto"><option value="id-ID">Indonesia</option><option value="jv-ID">Jawa</option><option value="en-US">Inggris</option></select></label>
+      <label>Kepekaan bunyi <select id="sens" style="width:auto"><option value="0.45">Rendah</option><option value="0.3" selected>Sedang</option><option value="0.18">Tinggi</option></select></label>
     </div>
+    <p class="hint">Audio disimpan otomatis per potongan 10 menit di perangkat ini, jadi rekaman panjang tetap aman walau halaman tertutup. Di tablet Android, matikan "Salin ucapan langsung" bila audio tidak terekam; ucapan bisa disalin belakangan di tab Olah rekaman.</p>
     <div class="row" style="margin-top:14px">
-      <select id="sesi">
+      <select id="sesi" style="width:auto">
         <option>Pembuka: nderes, wirid, sholawat</option><option>Mukadimah (mbeber alas)</option><option>Sesi 1</option><option>Jeda musik</option><option>Sesi 2</option><option>Sesi 3 / tanya jawab</option><option>Penutup: Indal Qiyam, doa</option>
       </select>
       <button id="sesiBtn">Tandai sesi</button>
@@ -81,248 +104,88 @@ h2{margin:0 0 10px;font-size:20px}
   </section>
 
   <section class="card">
-    <h2>Transkrip</h2>
+    <h2>Transkrip langsung</h2>
     <div class="row" style="margin-bottom:12px">
       <button id="copy">Salin untuk Juru Tulis</button>
       <button id="dlTxt">Unduh .txt</button>
       <button id="dlSrt">Unduh .srt</button>
-      <button id="dlAudio" disabled>Unduh audio</button>
-      <button id="clear">Hapus semua</button>
+      <button id="clear">Hapus transkrip</button>
     </div>
-    <ul id="list"><li class="empty">Belum ada rekaman.</li></ul>
+    <ul class="list" id="list"><li class="empty">Belum ada rekaman.</li></ul>
+  </section>
+
+  <section class="card">
+    <h2>Audio tersimpan</h2>
+    <ul class="parts" id="parts"><li>Belum ada audio.</li></ul>
+    <div class="row" style="margin-top:12px">
+      <button id="dlAll">Unduh semua audio</button>
+      <button id="delAll">Hapus semua audio</button>
+    </div>
+  </section>
+</main>
+
+<main id="paneOlah" hidden>
+  <section class="card">
+    <h2>1. Pilih rekaman</h2>
+    <ul class="parts" id="srcParts"><li>Belum ada audio tersimpan dari perekam.</li></ul>
+    <label class="f" for="files">Atau unggah file audio dari HP/perekam lain</label>
+    <input id="files" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.ogg,.opus,.webm,.aac,.amr" multiple>
+    <p class="hint">Beberapa file diproses berurutan sebagai satu forum. File di atas 90 menit sebaiknya dipotong dulu agar memori tablet cukup.</p>
+    <label class="f" for="startTime">Jam mulai file unggahan</label>
+    <input id="startTime" type="time" value="20:00" style="max-width:180px">
+    <p class="hint">Dipakai untuk cap jam pada transkrip file unggahan. Audio dari perekam ini sudah tahu jamnya sendiri.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Pilih mesin transkripsi</h2>
+    <div class="engine">
+      <label><input type="radio" name="engine" id="engGroq" value="groq" checked><span><b>Cloud Groq (disarankan untuk forum panjang)</b>Model Whisper besar, cepat dan akurat. Perlu kunci API Groq milikmu sendiri; audio dikirim ke Groq.</span></label>
+      <label><input type="radio" name="engine" id="engLocal" value="local"><span><b>Di perangkat (gratis, tanpa kirim audio)</b>Model Whisper diunduh ke tablet. Jauh lebih lambat dan kurang akurat; cocok untuk rekaman pendek.</span></label>
+    </div>
+    <div id="groqBox">
+      <label class="f" for="groqKey">Kunci API Groq</label>
+      <input id="groqKey" type="password" autocomplete="off" placeholder="gsk_…">
+      <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px"><input type="checkbox" id="rememberKey"> Ingat kunci di tablet ini</label>
+      <label class="f" for="groqModel">Model</label>
+      <select id="groqModel"><option value="whisper-large-v3">whisper-large-v3 (paling akurat)</option><option value="whisper-large-v3-turbo">whisper-large-v3-turbo (lebih cepat, lebih murah)</option></select>
+    </div>
+    <div id="localBox" hidden>
+      <label class="f" for="localModel">Model</label>
+      <select id="localModel"><option value="onnx-community/whisper-base">Whisper base (lebih cepat)</option><option value="onnx-community/whisper-small" selected>Whisper small (lebih akurat, unduhan lebih besar)</option></select>
+      <p class="hint">Unduhan pertama berukuran ratusan MB dan disimpan peramban. Gunakan Wi-Fi.</p>
+    </div>
+    <label class="f" for="prompt">Kata dan nama yang sering muncul</label>
+    <textarea id="prompt" rows="2">Kenduri Cinta, Maiyah, Mbah Nun, Cak Nun, KiaiKanjeng, Reboan, nderes, mbeber alas, Indal Qiyam, Shohibu Baiti, Tawashshulan, jamaah, penggiat, sinau bareng.</textarea>
+    <p class="hint">Membantu mesin menulis ejaan istilah dan nama penggiat dengan benar. Tambahkan nama narasumber edisi ini.</p>
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="olahSound" checked> Tandai bunyi (tawa, tepuk tangan, musik, hujan)</label>
+    <div class="row" style="margin-top:16px">
+      <button class="pri" id="go">Mulai olah</button>
+      <button id="halt" hidden>Hentikan</button>
+    </div>
+    <div class="bar" id="bar" hidden><div></div></div>
+    <div class="status" id="ostatus" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>3. Hasil transkrip</h2>
+    <div class="row" style="margin-bottom:12px">
+      <button id="ocopy">Salin untuk Juru Tulis</button>
+      <button id="odlTxt">Unduh .txt</button>
+      <button id="odlSrt">Unduh .srt</button>
+    </div>
+    <ul class="list" id="olist"><li class="empty">Hasil olahan muncul di sini.</li></ul>
   </section>
 
   <section class="card tips">
-    <h2 style="color:var(--ink)">Agar hasilnya bagus</h2>
+    <h2 style="color:var(--ink)">Catatan</h2>
     <ul>
-      <li>Pakai Chrome atau Edge terbaru, dengan internet aktif. Penyalinan ucapan memakai layanan pengenal suara bawaan peramban, jadi audio dikirim ke server penyedia peramban (Google untuk Chrome).</li>
-      <li>Pendeteksi bunyi berjalan di perangkat ini. Model sekitar 4 MB diunduh saat pertama dipakai.</li>
-      <li>Taruh perangkat dekat pengeras suara atau sambungkan ke keluaran mixer. Biarkan halaman tetap terbuka di depan; layar dijaga tetap menyala selama merekam.</li>
-      <li>Transkrip tersimpan otomatis di peramban ini. Audio hanya ada selama halaman terbuka, jadi unduh audionya sebelum menutup.</li>
+      <li>Rekaman dipotong otomatis per ±10 menit di titik paling hening, lalu ditranskripsi satu per satu. Hasil yang sudah jadi tidak hilang bila proses dihentikan.</li>
+      <li>Kunci API Groq dibuat di console.groq.com. Kunci hanya dikirim ke Groq dan, bila dicentang, disimpan di tablet ini saja.</li>
+      <li>Baris yang biasanya hasil "halusinasi" mesin pada bagian hening, seperti "terima kasih telah menonton", dibuang otomatis.</li>
     </ul>
   </section>
 </main>
 
-<script>
-{
-const $ = i => document.getElementById(i);
-const KEY = 'perekam-kc.v1';
-const st = { on: false, t0: 0, base: 0, entries: [], recs: [], chunks: [], mr: null, stream: null, ctx: null, proc: null, sr: null, srWant: false, clf: null, clfLoading: null, wake: null, tick: null, utterAt: null, partial: '' };
-
-/* ---------- penyimpanan ---------- */
-try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.entries)) { st.entries = s.entries; st.base = s.base || 0; } } catch (e) {}
-let saveT; const persist = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify({ entries: st.entries, base: st.base })); } catch (e) {} }, 500); };
-
-/* ---------- waktu ---------- */
-const pad = n => String(n).padStart(2, '0');
-const dur = ms => { const s = Math.floor(ms / 1000); return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); };
-const jam = ts => { const d = new Date(ts); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); };
-const elapsed = () => st.base + (st.on ? Date.now() - st.t0 : 0);
-const status = s => $('status').textContent = s;
-
-/* ---------- daftar ---------- */
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-function draw() {
-  const L = $('list');
-  if (!st.entries.length) { L.innerHTML = '<li class="empty">Belum ada rekaman.</li>'; return; }
-  const near = L.scrollHeight - L.scrollTop - L.clientHeight < 80;
-  L.innerHTML = st.entries.map(e => '<li class="' + e.k + '"><time>' + jam(e.ts) + '</time><span>' + (e.k === 'bunyi' ? '[' + esc(e.x) + ']' : e.k === 'sesi' ? '=== ' + esc(e.x) + ' ===' : esc(e.x)) + '</span></li>').join('');
-  if (near) L.scrollTop = L.scrollHeight;
-}
-function add(k, x, at) {
-  if (!x) return;
-  const ts = at || Date.now();
-  const e = { k, x, ts, rel: elapsed() - (Date.now() - ts) };
-  // sisipkan berurutan menurut waktu (ucapan final datang terlambat)
-  let i = st.entries.length; while (i > 0 && st.entries[i - 1].ts > ts) i--;
-  st.entries.splice(i, 0, e); draw(); persist();
-}
-
-/* ---------- pengenal ucapan ---------- */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SR) { $('optSpeech').checked = false; $('optSpeech').disabled = true; }
-function startSR() {
-  if (!SR || !$('optSpeech').checked) return;
-  st.srWant = true;
-  const r = new SR(); st.sr = r;
-  r.lang = $('lang').value; r.continuous = true; r.interimResults = true;
-  r.onresult = ev => {
-    let interim = '';
-    for (let i = ev.resultIndex; i < ev.results.length; i++) {
-      const res = ev.results[i];
-      if (!st.utterAt) st.utterAt = Date.now();
-      if (res.isFinal) { add('ucap', res[0].transcript.trim(), st.utterAt); st.utterAt = null; }
-      else interim += res[0].transcript;
-    }
-    $('partial').textContent = interim;
-  };
-  r.onerror = ev => {
-    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { st.srWant = false; status('Penyalinan ucapan ditolak peramban. Audio dan penanda bunyi tetap berjalan.'); }
-    else if (ev.error === 'network') status('Penyalinan ucapan butuh internet. Mencoba menyambung lagi…');
-  };
-  r.onend = () => { $('partial').textContent = ''; if (st.on && st.srWant && st.sr === r) setTimeout(() => { if (st.on && st.sr === r) { try { r.start(); } catch (e) {} } }, 250); };
-  try { r.start(); } catch (e) {}
-}
-function stopSR() { st.srWant = false; const r = st.sr; st.sr = null; if (r) { try { r.stop(); } catch (e) {} } if (st.utterAt && $('partial').textContent.trim()) add('ucap', $('partial').textContent.trim(), st.utterAt); st.utterAt = null; $('partial').textContent = ''; }
-$('lang').onchange = () => { if (st.on && st.sr) { stopSR(); startSR(); } };
-
-/* ---------- pendeteksi bunyi (YAMNet via MediaPipe) ---------- */
-const GROUPS = [
-  { id: 'tawa', label: 'tawa jamaah', mode: 'sesaat', cls: ['Laughter', 'Giggle', 'Snicker', 'Belly laugh', 'Chuckle, chortle', 'Baby laughter'] },
-  { id: 'tepuk', label: 'tepuk tangan', mode: 'sesaat', cls: ['Applause', 'Clapping'] },
-  { id: 'sorak', label: 'sorak jamaah', mode: 'sesaat', cls: ['Cheering', 'Yell', 'Shout'] },
-  { id: 'lantun', label: 'lantunan bersama', mode: 'lama', cls: ['Chant', 'Choir', 'Mantra'] },
-  { id: 'nyanyi', label: 'nyanyian', mode: 'lama', cls: ['Singing', 'Male singing', 'Female singing'] },
-  { id: 'musik', label: 'musik', mode: 'lama', cls: ['Music', 'Musical instrument', 'Guitar', 'Drum', 'Percussion', 'Keyboard (musical)', 'Flute', 'Violin, fiddle', 'Gamelan'] },
-  { id: 'hujan', label: 'hujan', mode: 'lama', cls: ['Rain', 'Raindrop', 'Rain on surface'] },
-  { id: 'guntur', label: 'guntur', mode: 'sesaat', cls: ['Thunder', 'Thunderstorm'] },
-  { id: 'adzan', label: 'suara adzan atau tilawah dari kejauhan', mode: 'lama', cls: [] },
-  { id: 'bayi', label: 'tangis bayi', mode: 'sesaat', cls: ['Baby cry, infant cry'] },
-  { id: 'sirene', label: 'sirene', mode: 'sesaat', cls: ['Siren', 'Emergency vehicle', 'Police car (siren)', 'Ambulance (siren)'] }
-].filter(g => g.cls.length);
-const gstate = {}; GROUPS.forEach(g => gstate[g.id] = { hits: 0, last: 0, active: false, miss: 0 });
-
-async function loadClf() {
-  if (st.clf) return st.clf;
-  if (st.clfLoading) return st.clfLoading;
-  const V = '0.10.0', BASE = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-audio@' + V;
-  st.clfLoading = (async () => {
-    status('Memuat pendeteksi bunyi…');
-    let m;
-    try { m = await import(BASE); } catch (e) { m = await import(BASE + '/audio_bundle.mjs'); }
-    const fs = await m.FilesetResolver.forAudioTasks(BASE + '/wasm');
-    st.clf = await m.AudioClassifier.createFromOptions(fs, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/audio_classifier/yamnet/float32/1/yamnet.tflite' }, maxResults: 12, scoreThreshold: 0.08 });
-    status(st.on ? 'Merekam. Pendeteksi bunyi aktif.' : 'Pendeteksi bunyi siap.');
-    return st.clf;
-  })().catch(e => { st.clfLoading = null; status('Pendeteksi bunyi gagal dimuat (perlu internet saat pertama). Rekaman dan penyalinan ucapan tetap berjalan.'); return null; });
-  return st.clfLoading;
-}
-function chip(label) {
-  const c = document.createElement('span'); c.className = 'chip new'; c.textContent = label;
-  $('chips').prepend(c); setTimeout(() => c.classList.remove('new'), 2500);
-  while ($('chips').children.length > 8) $('chips').lastChild.remove();
-}
-function onScores(scores, at) {
-  const thr = parseFloat($('sens').value);
-  for (const g of GROUPS) {
-    const s = Math.max(0, ...g.cls.map(c => scores[c] || 0));
-    const gs = gstate[g.id];
-    if (g.mode === 'sesaat') {
-      gs.hits = s >= thr ? gs.hits + 1 : 0;
-      if (gs.hits >= 1 && at - gs.last > 8000) { gs.last = at; add('bunyi', g.label, at); chip(g.label); }
-    } else {
-      if (s >= thr) { gs.hits++; gs.miss = 0; if (!gs.active && gs.hits >= 3) { gs.active = true; add('bunyi', g.label + ' mulai', at - 2000); chip(g.label); } }
-      else { gs.hits = 0; if (gs.active && ++gs.miss >= 15) { gs.active = false; add('bunyi', g.label + ' berhenti', at - 15000); } }
-    }
-  }
-}
-function classify(buf, rate, at) {
-  if (!st.clf || !$('optSound').checked) return;
-  try {
-    const res = st.clf.classify(buf, rate) || [];
-    const scores = {};
-    for (const r of res) for (const c of (r.classifications && r.classifications[0] ? r.classifications[0].categories : [])) {
-      const n = c.categoryName || c.displayName; if (n) scores[n] = Math.max(scores[n] || 0, c.score);
-    }
-    onScores(scores, at);
-  } catch (e) {}
-}
-
-/* ---------- audio ---------- */
-function setupAudio(stream) {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)(); st.ctx = ctx;
-  const src = ctx.createMediaStreamSource(stream);
-  const proc = ctx.createScriptProcessor(4096, 1, 1); st.proc = proc;
-  const mute = ctx.createGain(); mute.gain.value = 0;
-  let parts = [], n = 0;
-  proc.onaudioprocess = ev => {
-    const d = ev.inputBuffer.getChannelData(0);
-    let sum = 0; for (let i = 0; i < d.length; i += 4) sum += d[i] * d[i];
-    $('lvl').style.width = Math.min(100, Math.sqrt(sum / (d.length / 4)) * 400) + '%';
-    if (!st.clf || !$('optSound').checked) { parts = []; n = 0; return; }
-    parts.push(new Float32Array(d)); n += d.length;
-    if (n >= ctx.sampleRate) {
-      const all = new Float32Array(n); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
-      parts = []; n = 0; classify(all, ctx.sampleRate, Date.now() - 500);
-    }
-  };
-  src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
-}
-function pickMime() { for (const t of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus']) if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t; return ''; }
-
-async function start() {
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status('Peramban ini tidak mengizinkan mikrofon. Buka file ini di Chrome atau Edge.'); return; }
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); }
-  catch (e) { status(e && e.name === 'NotAllowedError' ? 'Izin mikrofon ditolak. Buka ikon gembok di bilah alamat → Izin → Mikrofon: Izinkan. Cek juga Setelan Android → Aplikasi → Chrome → Izin → Mikrofon.' : e && e.name === 'NotFoundError' ? 'Mikrofon tidak ditemukan di perangkat ini.' : e && e.name === 'NotReadableError' ? 'Mikrofon sedang dipakai aplikasi lain. Tutup aplikasi perekam atau panggilan lalu coba lagi.' : 'Mikrofon tidak bisa dipakai (' + ((e && e.name) || 'galat') + ').'); return; }
-  st.stream = stream; st.on = true; st.t0 = Date.now();
-  const mime = pickMime(); st.chunks = [];
-  try { st.mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined); st.mr.ondataavailable = e => { if (e.data && e.data.size) st.chunks.push(e.data); }; st.mr.start(10000); } catch (e) { st.mr = null; }
-  setupAudio(stream);
-  if ($('optSound').checked) loadClf();
-  startSR();
-  try { st.wake = await navigator.wakeLock.request('screen'); } catch (e) { st.wake = null; }
-  $('rec').classList.add('on'); $('rec').textContent = 'Berhenti'; $('rec').setAttribute('aria-label', 'Berhenti merekam');
-  status('Merekam.' + (SR && $('optSpeech').checked ? ' Penyalinan ucapan aktif.' : '') + (st.mr ? '' : ' Audio tidak bisa disimpan di peramban ini.'));
-  st.tick = setInterval(() => { $('clock').textContent = dur(elapsed()); }, 500);
-}
-function stop() {
-  stopSR();
-  st.base = elapsed(); st.on = false; clearInterval(st.tick);
-  const mr = st.mr; st.mr = null;
-  if (mr && mr.state !== 'inactive') {
-    mr.onstop = () => { if (st.chunks.length) { st.recs.push({ blob: new Blob(st.chunks, { type: mr.mimeType || 'audio/webm' }), at: Date.now() }); st.chunks = []; $('dlAudio').disabled = false; $('dlAudio').textContent = 'Unduh audio (' + st.recs.length + ' bagian)'; } };
-    mr.stop();
-  }
-  if (st.proc) { st.proc.onaudioprocess = null; st.proc = null; }
-  if (st.ctx) { st.ctx.close().catch(() => {}); st.ctx = null; }
-  if (st.stream) { st.stream.getTracks().forEach(t => t.stop()); st.stream = null; }
-  if (st.wake) { st.wake.release().catch(() => {}); st.wake = null; }
-  GROUPS.forEach(g => { const gs = gstate[g.id]; if (gs.active) { gs.active = false; add('bunyi', g.label + ' berhenti'); } gs.hits = 0; gs.miss = 0; });
-  $('lvl').style.width = '0';
-  $('rec').classList.remove('on'); $('rec').textContent = 'Lanjut'; $('rec').setAttribute('aria-label', 'Lanjutkan merekam');
-  status('Berhenti. Tekan Lanjut untuk menyambung, atau unduh hasilnya.');
-  persist();
-}
-$('rec').onclick = () => st.on ? stop() : start();
-document.addEventListener('visibilitychange', async () => { if (st.on && document.visibilityState === 'visible' && !st.wake) { try { st.wake = await navigator.wakeLock.request('screen'); } catch (e) {} } });
-window.addEventListener('beforeunload', e => { if (st.on || st.recs.length) { e.preventDefault(); e.returnValue = ''; } });
-
-$('sesiBtn').onclick = () => { const s = $('sesi'); add('sesi', 'SESI: ' + s.value); if (s.selectedIndex < s.options.length - 1) s.selectedIndex++; };
-$('optSound').onchange = () => { if ($('optSound').checked && st.on) loadClf(); };
-$('optSpeech').onchange = () => { if (!st.on) return; if ($('optSpeech').checked) startSR(); else stopSR(); };
-
-/* ---------- ekspor ---------- */
-function asText() {
-  return st.entries.map(e => e.k === 'sesi' ? '\n=== ' + e.x + ' (' + jam(e.ts).slice(0, 5) + ') ===' : '[' + jam(e.ts) + '] ' + (e.k === 'bunyi' ? '[suara: ' + e.x + ']' : e.x)).join('\n').trim();
-}
-function srtTime(ms) { ms = Math.max(0, Math.round(ms)); return pad(Math.floor(ms / 3600000)) + ':' + pad(Math.floor(ms / 60000) % 60) + ':' + pad(Math.floor(ms / 1000) % 60) + ',' + String(ms % 1000).padStart(3, '0'); }
-function asSrt() {
-  const E = st.entries.filter(e => e.k !== 'sesi');
-  return E.map((e, i) => { const a = e.rel, b = Math.min(i + 1 < E.length ? E[i + 1].rel : a + 4000, a + 6000); return (i + 1) + '\n' + srtTime(a) + ' --> ' + srtTime(Math.max(b, a + 800)) + '\n' + (e.k === 'bunyi' ? '[' + e.x + ']' : e.x) + '\n'; }).join('\n');
-}
-const fileName = ext => { const d = new Date(); return 'Forum KC ' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.' + ext; };
-function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
-$('copy').onclick = () => { const t = asText(); if (!t) return status('Transkrip masih kosong.'); navigator.clipboard.writeText(t).then(() => status('Transkrip disalin. Tempel di kolom Transkrip pada Juru Tulis.'), () => { save(new Blob([t], { type: 'text/plain' }), fileName('txt')); status('Salin otomatis ditolak; transkrip diunduh sebagai .txt.'); }); };
-$('dlTxt').onclick = () => { const t = asText(); if (!t) return status('Transkrip masih kosong.'); save(new Blob([t], { type: 'text/plain;charset=utf-8' }), fileName('txt')); };
-$('dlSrt').onclick = () => { const t = asSrt(); if (!t) return status('Transkrip masih kosong.'); save(new Blob([t], { type: 'text/plain;charset=utf-8' }), fileName('srt')); };
-$('dlAudio').onclick = () => { st.recs.forEach((r, i) => { const ext = /mp4/.test(r.blob.type) ? 'm4a' : /ogg/.test(r.blob.type) ? 'ogg' : 'webm'; setTimeout(() => save(r.blob, fileName('').replace(/\.$/, '') + ' bagian ' + (i + 1) + '.' + ext), i * 700); }); };
-let armed = 0;
-$('clear').onclick = () => {
-  if (st.on) return status('Hentikan rekaman dulu sebelum menghapus.');
-  if (Date.now() - armed > 4000) { armed = Date.now(); $('clear').textContent = 'Yakin? Klik lagi'; setTimeout(() => $('clear').textContent = 'Hapus semua', 4000); return; }
-  st.entries = []; st.recs = []; st.base = 0; $('clock').textContent = '00:00:00'; $('dlAudio').disabled = true; $('dlAudio').textContent = 'Unduh audio';
-  $('clear').textContent = 'Hapus semua'; $('rec').textContent = 'Mulai'; draw(); persist(); status('Semua dihapus.');
-};
-
-draw(); $('clock').textContent = dur(st.base);
-if (st.entries.length) { $('rec').textContent = 'Lanjut'; status('Transkrip sebelumnya dipulihkan (' + st.entries.length + ' baris). Audio sebelumnya tidak tersimpan.'); }
-if (!SR) status('Peramban ini tidak mendukung penyalinan ucapan. Pakai Chrome atau Edge; perekaman dan penanda bunyi tetap bisa.');
-if (!window.isSecureContext || !navigator.mediaDevices) {
-  status('Mikrofon diblokir karena halaman dibuka dari alamat yang tidak aman (' + (location.protocol || '?') + '). Buka file ini lewat alamat https, bukan dari folder unduhan.');
-  $('rec').disabled = true;
-}
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>
